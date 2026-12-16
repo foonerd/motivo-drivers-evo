@@ -16,6 +16,7 @@ producing drop-in modules and overlays for Volumio OS.
 | es9039q2m-i2s-overlay.dts | Device tree overlay for ES9039Q2M DAC over I2S |
 | quirks.c | USB audio DSD quirk flags for audiophile DAC hardware |
 | endpoint.c, stream.c | USB audio, 6.12.115 set: interface setup order for Teac and Esoteric DACs, S32_LE in place of S24_3LE on dwc2 hosts |
+| card.h, endpoint.c, pcm.c | USB audio, 6.12.119 set: interface setup order for Teac and Esoteric DACs, playback packets aligned on dwc2 hosts in place of the S32_LE substitution |
 
 ## Build output
 
@@ -54,11 +55,11 @@ cd build-script
 ./re-build.sh
 ```
 
-### Kernel 6.12.115
+### Kernels 6.12.115 and 6.12.119
 
-Raspberry Pi publishes 6.12.115 only as Raspberry Pi OS packages, with the
-kernel releases `6.12.115+rpt-rpi-v7l` and `6.12.115+rpt-rpi-v8`. It has no
-rpi-firmware commit, so it has its own script:
+Raspberry Pi publishes these only as Raspberry Pi OS packages, with kernel
+releases such as `6.12.119+rpt-rpi-v7l` and `6.12.119+rpt-rpi-v8`. They have no
+rpi-firmware commit, so they have their own script:
 
 ```
 cd build-script

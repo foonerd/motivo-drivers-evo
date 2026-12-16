@@ -11,13 +11,25 @@
 # Needs docker, and qemu-user-static registered with binfmt.
 set -euo pipefail
 
-KERNEL_VERSION="6.12.115"
+KERNEL_VERSION="6.12.119"
 
 # ---- Version configuration ----
 # One case entry per kernel version. File names and checksums are in the
 # Sources and Packages indexes of archive.raspberrypi.com.
 
 case $KERNEL_VERSION in
+    "6.12.119")
+      SOURCE_SET="6.12.119"
+      RELEASE_BASE="6.12.119+rpt"
+      ORIG="linux_6.12.119.orig.tar.xz"
+      ORIG_SHA256="143b287965acb9e270095b95894e59e2eba306d7e1f6b260d4ba74fca70c0333"
+      PACKAGING="linux_6.12.119-1+rpt1.debian.tar.xz"
+      PACKAGING_SHA256="108a2a282f92e0a5fde83af5f9803b1bd2f910d0574e69525f386981bb83a98f"
+      HEADERS_V7L="linux-headers-6.12.119+rpt-rpi-v7l_6.12.119-1+rpt1_armhf.deb"
+      HEADERS_V7L_SHA256="db5b6110493a5e2a9dc02b19a68a0b8ed7e886c14093030a07556dffe4b16905"
+      HEADERS_V8="linux-headers-6.12.119+rpt-rpi-v8_6.12.119-1+rpt1_arm64.deb"
+      HEADERS_V8_SHA256="600e84170d14394035a1827458a22715f87f322b602de966c748cb4563216fcd"
+      ;;
     "6.12.115")
       SOURCE_SET="6.12.115"
       RELEASE_BASE="6.12.115+rpt"

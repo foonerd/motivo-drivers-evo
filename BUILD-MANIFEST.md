@@ -66,7 +66,7 @@ Removed from V4 archive (stock kernel versions are fine on 6.12):
 
 ## Kernels published only as Raspberry Pi OS packages
 
-6.12.115 exists only as Raspberry Pi OS packages and is built by
+6.12.115 and 6.12.119 exist only as Raspberry Pi OS packages and are built by
 build-script/build_rpt.sh. What differs from download_build.sh:
 
 |                 | download_build.sh                    | build_rpt.sh                                   |
@@ -87,17 +87,18 @@ panel directory. Kconfig.inject is not read by this build: the symbol is
 passed on the make command line.
 
 Every file in the set's sound_usb/ replaces the kernel's file of the same
-name. The 6.12.115 set holds quirks.c, endpoint.c and stream.c.
+name. The 6.12.115 set holds quirks.c, endpoint.c and stream.c; the
+6.12.119 set holds quirks.c, endpoint.c, pcm.c and card.h.
 
-    modules-rpi-6.12.115-motivo.tar.gz
+    modules-rpi-{version}-motivo.tar.gz
       boot/overlays/
         motivo-panel-a.dtbo
         motivo-panel-b.dtbo
         es9039q2m-i2s.dtbo
-      lib/modules/6.12.115+rpt-rpi-v7l/kernel/
+      lib/modules/{version}+rpt-rpi-v7l/kernel/
         drivers/gpu/drm/panel/panel-dsi-mt.ko.xz
         sound/usb/snd-usb-audio.ko.xz
-      lib/modules/6.12.115+rpt-rpi-v8/kernel/
+      lib/modules/{version}+rpt-rpi-v8/kernel/
         drivers/gpu/drm/panel/panel-dsi-mt.ko.xz
         sound/usb/snd-usb-audio.ko.xz
 
